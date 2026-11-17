@@ -53,7 +53,8 @@ export default function HomePage() {
                 <span className="mono live"><span className="dot" />Jakarta <span className="tab"><Clock /></span></span>
               </div>
               <div className="bgfx" aria-hidden="true" />
-              <Image className="photo" src={profile.photo.src} alt={profile.photo.alt} width={profile.photo.width} height={profile.photo.height} priority sizes="(max-width: 980px) 90vw, 480px" />
+              {/* unoptimized: src tetap /img/zaidan-ikram.webp (bukan /_next/image?url=…), URL yang sama dengan sitemap dan JSON-LD. */}
+              <Image className="photo" src={profile.photo.src} alt={profile.photo.alt} title={profile.name} width={profile.photo.width} height={profile.photo.height} priority unoptimized />
               <div className="chip c1"><span className="mono">Studying</span><b>CS, {education[0].school}</b></div>
               <div className="chip c2"><span className="mono">Open to</span><b>{profile.openToShort}</b></div>
               <div className="chip c3">

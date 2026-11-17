@@ -31,7 +31,7 @@ export function Gallery({ shots, name }: { shots: Shot[]; name: string }) {
               dialog.current?.showModal();
             }}
           >
-            <Image src={s.src} alt="" width={s.width} height={s.height} sizes={phone ? "(max-width: 560px) 45vw, 180px" : i === 0 ? "(max-width: 980px) 100vw, 720px" : "(max-width: 980px) 50vw, 360px"} />
+            <Image src={s.src} alt={`${name}: ${s.alt}`} width={s.width} height={s.height} sizes={phone ? "(max-width: 560px) 45vw, 180px" : i === 0 ? "(max-width: 980px) 100vw, 720px" : "(max-width: 980px) 50vw, 360px"} />
           </button>
         ))}
       </div>

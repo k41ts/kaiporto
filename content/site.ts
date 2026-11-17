@@ -12,7 +12,7 @@ export const profile = {
   name: "Zaidan Ikram",
   nickname: "Kai",
   role: "Full-stack engineer",
-  headline: "Full-stack engineer and CS student at BINUS University, available full-time for 12 months in 2027 through the BINUS Enrichment Program.",
+  headline: "Full-stack engineer and CS student at BINUS University, open to freelance projects and technical partnerships.",
   intro: "Computer Science student at BINUS University, with paid client and contract work since 2022.",
   location: "Jakarta, Indonesia",
   timezone: "Asia/Jakarta",
@@ -20,16 +20,19 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/zaidanikram/",
   github: "https://github.com/k41ts",
   instagram: "https://www.instagram.com/kai6v/",
-  /** CV yang bisa diunduh. Ganti file di public/cv kalau CV-nya diperbarui. */
-  cv: "/cv/ZaidanIkram_CV.pdf",
-  /** Jenis kerja yang dicari: satu tahun penuh lewat BINUS Enrichment Program. */
-  openTo: "Full-time for 12 months in 2027 · BINUS Enrichment Program",
+  /** CV yang bisa diunduh: versi part-time/kontrak, cocok dengan status freelance. */
+  cv: "/cv/ZaidanIkram_CV_parttime.pdf",
+  /** Jenis kerja yang dicari: proyek freelance dan partnership, bukan lowongan full-time. */
+  openTo: "for freelance projects & technical partnerships",
   /** Versi pendek untuk chip di foto hero. */
-  openToShort: "Full-time · 12 months · 2027",
-  /** Potret studio dengan latar yang sudah dihapus, dipakai di hero. */
-  photo: { src: "/img/zaidan-cutout.webp", alt: "Zaidan Ikram in a black blazer and grey shirt", width: 1000, height: 1350 },
-  /** Foto aslinya, untuk JSON-LD dan tempat lain yang butuh latar. */
-  portrait: "/img/zaidan-studio.jpg",
+  openToShort: "Freelance · Partnerships",
+  /**
+   * Potret studio dengan latar yang sudah dihapus, dipakai di hero. Nama file
+   * sengaja memuat nama lengkap: Google Images ikut membaca nama file.
+   */
+  photo: { src: "/img/zaidan-ikram.webp", alt: "Zaidan Ikram, full-stack engineer from Jakarta, in a black blazer and grey shirt", width: 1000, height: 1350 },
+  /** Foto aslinya (dengan latar), untuk JSON-LD, sitemap gambar, dan bagian About. */
+  portrait: { src: "/img/zaidan-ikram-portrait.jpg", alt: "Studio portrait of Zaidan Ikram, full-stack engineer based in Jakarta, Indonesia" },
 };
 
 /** Angka singkat di hero. Semuanya bisa dicek dari proyek di bawah. */

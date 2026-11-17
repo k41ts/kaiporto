@@ -34,7 +34,7 @@ export default function WorkPage() {
               <li key={p.slug}>
                 <a href={`#${p.slug}`}>
                   <span className="mono n">{String(i + 1).padStart(2, "0")}</span>
-                  <span className="th">{p.shots[0] && <Image src={p.shots[0].src} alt="" width={112} height={80} sizes="56px" />}</span>
+                  <span className="th">{p.shots[0] && <Image src={p.shots[0].src} alt={`${p.name}: ${p.shots[0].alt}`} width={112} height={80} sizes="56px" />}</span>
                   <span><strong>{p.name}</strong>{p.team && <em>Team</em>}</span>
                   <span className="kind">{p.kind}</span>
                   <span className="when mono">{p.when}</span>

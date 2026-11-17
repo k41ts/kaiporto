@@ -43,6 +43,9 @@ const nextConfig: NextConfig = {
       // Satu segmen saja ([^/]+): screenshot di /work/<proyek>/*.jpg jangan ikut ke-redirect.
       { source: "/work/:slug((?!fundchain(?:/|$))[^/]+)", destination: "/work#:slug", permanent: true },
       { source: "/studio/:path*", destination: "/", permanent: false },
+      // Foto profil diganti nama supaya memuat nama lengkap (lebih kebaca Google Images).
+      { source: "/img/zaidan-cutout.webp", destination: "/img/zaidan-ikram.webp", permanent: true },
+      { source: "/img/zaidan-studio.jpg", destination: "/img/zaidan-ikram-portrait.jpg", permanent: true },
     ];
   },
 };

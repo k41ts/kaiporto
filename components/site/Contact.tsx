@@ -11,8 +11,8 @@ export function Contact() {
           <div className="cta" data-rv>
             <div>
               <span className="eyebrow">Contact</span>
-              <h2 id="contact-title">Hiring for 2027? Let&apos;s talk.</h2>
-              <p>I&apos;m available full-time for 12 months in 2027 through the BINUS Enrichment Program. Email me with the role and team, and I&apos;ll send anything else you need. Freelance projects are welcome too.</p>
+              <h2 id="contact-title">Building something? Let&apos;s talk.</h2>
+              <p>I&apos;m open to freelance projects and technical partnerships: web apps, Android, and backends, from the first plan to production. Email me what you&apos;re building and where it stands, and I&apos;ll reply with how I can help.</p>
             </div>
             <div className="mailbox">
               <div className="mailrow">
