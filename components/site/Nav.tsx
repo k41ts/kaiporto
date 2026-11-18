@@ -2,7 +2,7 @@ import Link from "next/link";
 import { profile } from "@/content/site";
 
 /** Bar atas yang menempel. `page` menandai link yang sedang aktif. */
-export function Nav({ page = "home" }: { page?: "home" | "work" }) {
+export function Nav({ page = "home" }: { page?: "home" | "work" | "other" }) {
   const home = page === "home" ? "" : "/";
   return (
     <header className="nav">

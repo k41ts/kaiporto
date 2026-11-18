@@ -74,7 +74,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         creator: { "@id": `${SITE_URL}/#person` },
         creditText: profile.name,
         copyrightNotice: `© ${profile.name}`,
-        acquireLicensePage: `${SITE_URL}/#contact`,
+        license: `${SITE_URL}/license`,
+        acquireLicensePage: `${SITE_URL}/license`,
       })),
       {
         "@type": "WebSite",

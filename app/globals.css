@@ -186,6 +186,7 @@ h1, h2, h3 { text-wrap: balance; }
   -webkit-mask-image: radial-gradient(70% 80% at 30% 0%, #000 30%, transparent 75%); mask-image: radial-gradient(70% 80% at 30% 0%, #000 30%, transparent 75%); }
 .wtop h1 { margin: 14px 0 12px; font: 600 clamp(40px, 5.4vw, 68px)/1.02 var(--sans); letter-spacing: -.045em; }
 .wtop p { margin: 0; color: var(--mute); max-width: 56ch; font-size: 17px; }
+.wtop p + p { margin-top: 12px; }
 .idx { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
 .idx a { display: grid; grid-template-columns: 48px 56px minmax(0, 1fr) minmax(0, .9fr) 150px 20px; gap: 18px; align-items: center; padding: 14px 20px; border-bottom: 1px solid var(--line); transition: background .2s; }
 .idx li:last-child a { border-bottom: 0; }

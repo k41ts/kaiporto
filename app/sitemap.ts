@@ -23,5 +23,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
       images: fundchainProject.shots.map((s) => abs(s.src)),
     },
+    { url: `${SITE_URL}/license`, changeFrequency: "yearly", priority: 0.3 },
   ];
 }
