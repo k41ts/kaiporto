@@ -10,7 +10,6 @@ export function Contact() {
         <div className="wrap">
           <div className="cta" data-rv>
             <div>
-              <span className="eyebrow">Contact</span>
               <h2 id="contact-title">Building something? Let&apos;s talk.</h2>
               <p>I&apos;m open to freelance projects and technical partnerships: web apps, Android, and backends, from the first plan to production. Email me what you&apos;re building and where it stands, and I&apos;ll reply with how I can help.</p>
             </div>

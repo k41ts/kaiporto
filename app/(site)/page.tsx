@@ -76,7 +76,7 @@ export default function HomePage() {
         <section className="sec" id="capabilities" aria-labelledby="cap-title">
           <div className="wrap">
             <div className="head">
-              <div><span className="eyebrow">Capabilities</span><h2 id="cap-title" data-rv>One engineer across every layer of the product</h2></div>
+              <div><h2 id="cap-title" data-rv>One engineer across every layer of the product</h2></div>
               <p data-rv>Each tool is listed with the project where I used it, so you can check it.</p>
             </div>
             <div className="bento">
@@ -126,8 +126,8 @@ export default function HomePage() {
         <section className="sec tight" id="lead" aria-labelledby="lead-title">
           <div className="wrap">
             <div className="head">
-              <div><span className="eyebrow">Case: {fundchain.name} · Product &amp; Tech Lead</span><h2 id="lead-title" data-rv>How I lead a product team, from spec to production</h2></div>
-              <p data-rv>{fundchain.summary}</p>
+              <div><h2 id="lead-title" data-rv>How I lead a product team, from spec to production</h2></div>
+              <p data-rv><b>Product &amp; Tech Lead on {fundchain.name}.</b> {fundchain.summary}</p>
             </div>
             <LeadSim />
             <dl className="lead-stats">
@@ -140,7 +140,7 @@ export default function HomePage() {
         <section className="sec tight" id="work" aria-labelledby="work-title">
           <div className="wrap">
             <div className="head">
-              <div><span className="eyebrow">Featured case</span><h2 id="work-title" data-rv>{fundchainCase.title}</h2></div>
+              <div><h2 id="work-title" data-rv>{fundchainCase.title}</h2></div>
               <Link className="btn" href="/work">All {projects.length} products <ArrowRight size={14} /></Link>
             </div>
             <article className="case" data-rv>
@@ -164,7 +164,7 @@ export default function HomePage() {
         {/* ---------- experience ---------- */}
         <section className="sec tight" id="experience" aria-labelledby="exp-title">
           <div className="wrap">
-            <div className="head"><div><span className="eyebrow">Experience</span><h2 id="exp-title" data-rv>Paid work for clients and teams since 2022</h2></div></div>
+            <div className="head"><div><h2 id="exp-title" data-rv>Paid work for clients and teams since 2022</h2></div></div>
             <div className="tl" data-rv>
               {experience.map((e) => (
                 <div key={e.role + e.org}>
