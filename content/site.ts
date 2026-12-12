@@ -289,9 +289,9 @@ export const fundchainProject: Project = {
     "Each donation marked paid becomes a Keccak-256 hash, written on-chain by a relayer",
     "A proof page per donation recomputes the hash in the browser and compares it with the chain",
     "A record changed in the database after the fact is caught and the campaign is frozen",
-    "I led the product and the team as Product & Tech Lead: the scope, the spec, the foundation, the sprints, and the code review",
+    "I led the team as Tech Lead & System Architect: the system design, the spec, the foundation, the sprints, and the code review",
   ],
-  role: "Product & Tech Lead and full-stack engineer",
+  role: "Tech Lead & System Architect, and full-stack engineer",
   team: "BINUS team of 15, in four workstreams",
   stack: ["NestJS", "React", "Vite", "Supabase", "Prisma", "Solidity", "Hardhat", "Ethereum Sepolia", "Vercel"],
   url: "https://fundchain-web.vercel.app",
@@ -403,7 +403,7 @@ export const loadout = [
 ] as const;
 
 /**
- * FundChain: peran Product & Tech Lead. Angka diambil dari repo Fundchainbinus/fundchain,
+ * FundChain: peran Tech Lead & System Architect. Angka diambil dari repo Fundchainbinus/fundchain,
  * folder planning-nya, dan Jira project BFD (dicek November 2026).
  */
 export const fundchain = {
@@ -453,7 +453,7 @@ export const fundchain = {
  */
 export const fundchainCase = {
   title: "Proving a donation was not changed, with a team of 15",
-  intro: "FundChain is a fundraising platform for BINUS students, built as a university project. I was the Product & Tech Lead: I set the product scope, wrote the spec, built the foundation, and ran four workstreams on top of it.",
+  intro: "FundChain is a fundraising platform for BINUS students, built as a university project. I was the Tech Lead & System Architect: I designed the system, set the scope, wrote the spec, built the foundation, and ran four workstreams on top of it.",
   problem: [
     "Student fundraisers ask people to trust a spreadsheet. If someone with database access edits a donation after it is paid, nobody outside can tell.",
     "The brief was to make that edit visible. Keeping the money on-chain was out of scope: payments stay in rupiah through a normal gateway, and the chain is only a proof layer.",
@@ -503,7 +503,7 @@ export const fundchainCase = {
   ],
 };
 
-/** Epic kelima di Jira BFD: kerjaan integrasi yang dipegang Product & Tech Lead. */
+/** Epic kelima di Jira BFD: kerjaan integrasi yang dipegang Tech Lead & System Architect. */
 export const fundchainLeadStream = { name: "Tech Lead & integration", issues: 8 };
 
 
