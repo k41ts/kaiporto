@@ -369,7 +369,7 @@ export const recentWork = [kainime, horrorisme, shiki, fundchainProject, passing
 
 /** Riwayat kerja dan pendidikan, dari CV. */
 export const experience = [
-  { role: "Odoo Developer (Software Engineer)", org: "PT Japfa Comfeed Indonesia Tbk", type: "Contract", when: "From Feb 2027", where: "Indonesia",
+  { role: "Odoo Developer (Software Engineer)", org: "PT Japfa Comfeed Indonesia Tbk", type: "Contract", when: "Feb 2027 to Jan 2028", where: "Indonesia",
     text: "Full-time, 12-month contract as an Odoo developer, starting February 2027." },
   { role: "Full Stack Engineer", org: "Creativin", type: "Contract", when: "Jul to Sep 2026", where: "Hybrid, Indonesia",
     text: "Features for creativin.id, a KOL marketplace: creator search, the campaign flow from invite to invoice, and creator stats." },
