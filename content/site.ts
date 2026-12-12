@@ -342,7 +342,7 @@ export const horrorisme: Project = {
   name: "Horrorisme",
   kind: "Co-op horror game for Windows",
   when: "Nov 2026",
-  summary: "A first-person co-op horror game in an abandoned three-storey school. Find six glowing items, carry them to the altar, and get out before it finds you. Free on itch.io, in development.",
+  summary: "A first-person co-op horror game in an abandoned three-storey school. Find six glowing items, carry them to the altar, and get out before it finds you. A free download for Windows PC on itch.io, still in development.",
   points: [
     "Play alone offline, or with friends online through a room code over Unity Relay",
     "Every item is physical: held in your hands, carried up the stairs, thrown, dropped",
@@ -352,7 +352,7 @@ export const horrorisme: Project = {
   role: "Game designer and developer",
   stack: ["Unity 6", "C#", "URP", "Netcode for GameObjects", "Unity Relay", "AI Navigation", "Input System"],
   url: "https://kai6v.itch.io/horrorisme",
-  urlLabel: "Play on itch.io",
+  urlLabel: "Download for Windows",
   shots: [
     { src: "/work/horrorisme/flashlight.jpg", alt: "First-person view down a dark corridor, lit only by the flashlight, with 0 of 6 items found", width: 1600, height: 900 },
     { src: "/work/horrorisme/caught.jpg", alt: "The faceless monster in a suit, seen from the eyes of the player it is choking", width: 1600, height: 900 },
@@ -394,7 +394,7 @@ export const loadout = [
     tools: [["NestJS", "HakaiKOL"], ["Server Actions", "PassingLab"], ["Prisma, Drizzle", "HakaiKOL, PassingLab"], ["Laravel", "Freelance: inventory system"]] },
   { title: "Interface", text: "Screens people understand on first use.",
     tools: [["React", "HakaiKOL, PassingLab"], ["Next.js", "PassingLab, Kainime, this site"], ["Vite", "HakaiKOL"], ["Tailwind", "HakaiKOL, PassingLab"]] },
-  { title: "Mobile, desktop, games", text: "Android apps that work offline, a Windows app that lives in the tray, and a co-op game in Unity.",
+  { title: "Mobile, desktop, games", text: "Android apps that work offline, a Windows app that lives in the tray, and a co-op Unity game for Windows PC.",
     tools: [["Kotlin, Jetpack Compose", "HakaiMusic"], ["React Native, Expo", "KaiCash"], ["Rust, Tauri", "Shiki"], ["Unity, C#", "Horrorisme"]] },
 ] as const;
 
