@@ -250,20 +250,28 @@
         \resumeItem{Made \textbf{QRIS payments} safe to repeat: the public webhook is treated only as a nudge to re verify with the provider against the amount we stored, and entitlements are granted by one function shared with the admin button}
       \resumeItemListEnd{}
 
-    \resumeQuadHeading{HakaiKOL --- influencer marketplace (personal project)}{2026 -- Present}
-    {React, Vite, NestJS, Prisma, PostgreSQL, Supabase, Tailwind}
-    {\href{https://hakaikol.vercel.app}{\underline{hakaikol.vercel.app}}}
+    \resumeQuadHeading{Collatera --- on-chain promissory notes (hackathon)}{Oct 2026}
+    {Next.js, Prisma, Solidity, Hardhat, ethers v6, Ethereum Sepolia --- team of five}
+    {\href{https://collatera-app.vercel.app}{\underline{collatera-app.vercel.app}}}
       \resumeItemListStart{}
-        \resumeItem{\textbf{Sole developer} (my own project, unrelated to my Creativin contract) of a two sided KOL marketplace where brands pick creators by numbers they can check, running a campaign end to end in one record: creator discovery, brief, content drafts, proof of posting, invoice, and a printable performance report}
-        \resumeItem{Hardened the data layer: the public Supabase key shipped in every browser bundle holds \textbf{only auth and storage rights and zero table access}, with all data going through NestJS as a BYPASSRLS role and \textbf{RLS still enabled on every table} as a second layer}
+        \resumeItem{\textbf{Full stack engineer} on a promissory note both sides sign and that is collected until paid, \textbf{without anyone paying gas}: EIP-712 signatures sent through a relayer, and a \textbf{non-transferable ERC-721} as the creditor's right to collect}
+        \resumeItem{Stablecoin installments with automatic overdue status, and an \textbf{integrity check that freezes a note} when the database and the chain disagree}
       \resumeItemListEnd{}
 
-    \resumeQuadHeading{HakaiTask --- Indonesian chat task manager, no AI}{Aug 2026}
-    {React, Vite, TypeScript, Zustand, Supabase, Tailwind v4, Turborepo}
-    {\href{https://hakaitask.my.id}{\underline{hakaitask.my.id}}}
+    \resumeQuadHeading{Freelance Escrow --- milestone escrow (BINUS course)}{Sep 2026 -- Oct 2026}
+    {Solidity 0.8.28, Hardhat 3, OpenZeppelin, React, Vite, ethers v6, IPFS --- team of five}
+    {\href{https://flescrow.vercel.app}{\underline{flescrow.vercel.app}}}
       \resumeItemListStart{}
-        \resumeItem{\textbf{Full stack engineer in a team of two} on a task manager you talk to in Indonesian: a readable dictionary turns one sentence like \textit{``lusa jam 3an''} into a dated task, and it \textbf{asks instead of guessing} when a sentence is unclear}
-        \resumeItem{Kept the chat engine in \textbf{pure TypeScript with no React or network}, tested on its own, plus a personal dictionary that remembers words a user teaches it once}
+        \resumeItem{\textbf{Full stack engineer} on freelance payments held by a smart contract: money unlocks per milestone, and the contract has \textbf{no withdraw, receive, or fallback function}, so a client cannot pull funds back}
+        \resumeItem{Anyone can trigger \textbf{auto-release once the review period passes}, proof of work lives on IPFS with only its CID on-chain to save gas, and disputes go to an arbitrator}
+      \resumeItemListEnd{}
+
+    \resumeQuadHeading{Horrorisme --- co-op horror game for Windows PC}{Nov 2026}
+    {Unity 6, C\#, URP, Netcode for GameObjects, Unity Relay, AI Navigation}
+    {\href{https://kai6v.itch.io/horrorisme}{\underline{kai6v.itch.io/horrorisme}}}
+      \resumeItemListStart{}
+        \resumeItem{\textbf{Game designer and developer} of a first-person co-op game in a three-storey school, played alone offline or online through a \textbf{room code over Unity Relay}; every item is physical, carried, thrown, and dropped}
+        \resumeItem{The school is built by an editor script and \textbf{validated before each build}: NavMesh paths on every floor and furniture that never blocks a doorway}
       \resumeItemListEnd{}
 
     \resumeQuadHeading{Shiki --- voice assistant for Windows}{Oct 2026}
@@ -271,13 +279,6 @@
     {\href{https://github.com/k41ts/shiki}{\underline{Source}}}
       \resumeItemListStart{}
         \resumeItem{\textbf{Sole designer and developer} of a tray app you talk to in everyday Indonesian: hold \textbf{Ctrl+Win} and messy speech comes back as clean text pasted where the cursor is, or hold Ctrl+Shift to open apps, play music, and set routines like \textit{``tiap pagi jam 9 buka Unity dan Spotify''}}
-      \resumeItemListEnd{}
-
-    \resumeQuadHeading{Pokerizz --- multiplayer poker duel}{Oct 2026}
-    {Next.js 16, React 19, TypeScript, Supabase Realtime, Supabase Auth, Vitest}
-    {\href{https://pokerizz.vercel.app}{\underline{pokerizz.vercel.app}}}
-      \resumeItemListStart{}
-        \resumeItem{\textbf{Sole designer and developer} of a two player card game, online, ranked, or against a bot; the host runs each room on \textbf{Supabase Realtime} so a guest \textbf{never receives the other hand}, and the game is a \textbf{pure reducer covered by 50 unit tests}}
       \resumeItemListEnd{}
 
     \resumeQuadHeading{HakaiMusic --- native Android music client}{2026 -- Present}
@@ -289,10 +290,10 @@
 
     \resumeQuadHeadingChild{Other projects}{2026}
       \resumeItemListStart{}
+        \resumeItem{\textbf{HakaiKOL} (React, NestJS, Prisma, Supabase): influencer marketplace, sole developer, with the public Supabase key holding zero table access --- \href{https://hakaikol.vercel.app}{\underline{hakaikol.vercel.app}}}
+        \resumeItem{\textbf{HakaiTask} (React, TypeScript, Zustand, Supabase; team of two): Indonesian chat task manager with no AI --- \href{https://hakaitask.my.id}{\underline{hakaitask.my.id}}}
+        \resumeItem{\textbf{Pokerizz} (Next.js, Supabase Realtime, Vitest): multiplayer poker duel, a pure reducer covered by 50 unit tests --- \href{https://pokerizz.vercel.app}{\underline{pokerizz.vercel.app}}}
         \resumeItem{\textbf{KaiCash} (React Native, Firebase): Android money tracker with parent pairing --- \href{https://github.com/k41ts/kaicash}{\underline{source}}}
-        \resumeItem{\textbf{Collatera} (hackathon, team of five): on-chain promissory notes with gasless EIP-712 signing, on Sepolia testnet}
-        \resumeItem{\textbf{Freelance Escrow} (BINUS course, team of five): milestone escrow with no client withdraw path and IPFS proof of work}
-        \resumeItem{\textbf{Horrorisme} (Unity 6, C\#, Netcode): co-op horror game for Windows PC, online over Unity Relay --- \href{https://kai6v.itch.io/horrorisme}{\underline{itch.io}}}
       \resumeItemListEnd{}
   \resumeHeadingListEnd{}
 %--------------------------------------------
