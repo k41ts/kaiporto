@@ -114,11 +114,11 @@ export default function FundChainCasePage() {
 
           <div className="next">
             <div>
-              <span className="eyebrow">See it move</span>
-              <h2>The same story as a 3D walkthrough</h2>
-              <p>Spec, foundation, plan, assign, review, ship, on the homepage.</p>
+              <span className="eyebrow">More work</span>
+              <h2>The other products I have built</h2>
+              <p>Web platforms, Android apps, a Windows assistant, and a co-op horror game.</p>
             </div>
-            <Link className="btn primary" href="/#lead">Open the walkthrough <ArrowRight size={14} /></Link>
+            <Link className="btn primary" href="/work">See all work <ArrowRight size={14} /></Link>
           </div>
         </div>
       </main>

@@ -37,7 +37,7 @@ export const profile = {
 
 /** Angka singkat di hero. Semuanya bisa dicek dari proyek di bawah. */
 export const heroStats = [
-  { value: "10", label: "Products built" },
+  { value: "12", label: "Products built" },
   { value: "15", label: "People led as Product & Tech Lead" },
   { value: "4", label: "Paid roles since 2022" },
   { value: "3", label: "Platforms: web, Android, Windows" },
@@ -59,6 +59,8 @@ export type Project = {
   urlLabel?: string;
   /** Diisi kalau dikerjakan bareng orang lain: siapa timnya. */
   team?: string;
+  /** Screenshot memuat artwork milik pihak lain, jadi nggak masuk lisensi gambar situs ini. */
+  thirdPartyArt?: boolean;
   shots: Shot[];
 };
 
@@ -297,8 +299,69 @@ export const fundchainProject: Project = {
   ],
 };
 
+/**
+ * Kainime: repo k41ts/kainime (private), live di Vercel. Episode diambil dari
+ * situs streaming pihak ketiga, jadi artwork di screenshot punya studionya
+ * (`thirdPartyArt`), bukan lisensi gw. Screenshot halaman episode sengaja
+ * nggak dipakai: videonya bawa iklan dari sumbernya.
+ */
+export const kainime: Project = {
+  slug: "kainime",
+  name: "Kainime",
+  kind: "Anime streaming site",
+  when: "Dec 2026",
+  summary: "An anime site in Indonesian that gathers episodes from third-party streaming sources into one catalogue, with season pages, genres, and a player that remembers where you stopped.",
+  points: [
+    "Airing status comes from the AniList API, cached per hour, instead of a flag I update by hand",
+    "Resumes an episode from the last minute you watched, stored on the device",
+    "Blocks pop-up ads from embedded players and skips servers that cannot play",
+    "Arrow-key and TV remote navigation across every page",
+  ],
+  role: "Sole designer and developer",
+  stack: ["Next.js 16", "React 19", "TypeScript", "Tailwind v4", "AniList API", "Vercel"],
+  url: "https://kainime.vercel.app",
+  thirdPartyArt: true,
+  shots: [
+    { src: "/work/kainime/home.jpg", alt: "Kainime home page with a hero carousel showing the title logo, rating, and a watch button", width: 1440, height: 900 },
+    { src: "/work/kainime/detail.jpg", alt: "A series page with its seasons, genres, studio, and airing status", width: 1440, height: 900 },
+    { src: "/work/kainime/genre.jpg", alt: "Genre browser with a title count on every genre", width: 1440, height: 900 },
+  ],
+};
+
+/**
+ * Horrorisme: game Unity di D:\Coding\kaburdulu, rilis v0.11 di itch.io.
+ * Fitur dari halaman itch (yang udah dirilis), bukan dari GDD. Halaman itch
+ * mencantumkan sebagian aset dibuat dengan AI, jadi perannya bukan "sole designer".
+ */
+export const horrorisme: Project = {
+  slug: "horrorisme",
+  name: "Horrorisme",
+  kind: "Co-op horror game for Windows",
+  when: "Nov 2026",
+  summary: "A first-person co-op horror game in an abandoned three-storey school. Find six glowing items, carry them to the altar, and get out before it finds you. Free on itch.io, in development.",
+  points: [
+    "Play alone offline, or with friends online through a room code over Unity Relay",
+    "Every item is physical: held in your hands, carried up the stairs, thrown, dropped",
+    "After the fourth item it goes on a rampage: lights die, the grade turns red, and it heads for the last pickup",
+    "The school is built by an editor script and checked before each build: NavMesh paths on every floor and furniture that never blocks a doorway",
+  ],
+  role: "Game designer and developer",
+  stack: ["Unity 6", "C#", "URP", "Netcode for GameObjects", "Unity Relay", "AI Navigation", "Input System"],
+  url: "https://kai6v.itch.io/horrorisme",
+  urlLabel: "Play on itch.io",
+  shots: [
+    { src: "/work/horrorisme/flashlight.jpg", alt: "First-person view down a dark corridor, lit only by the flashlight, with 0 of 6 items found", width: 1600, height: 900 },
+    { src: "/work/horrorisme/caught.jpg", alt: "The faceless monster in a suit, seen from the eyes of the player it is choking", width: 1600, height: 900 },
+    { src: "/work/horrorisme/carried.jpg", alt: "The monster lifting a player off the floor under a red emergency light", width: 1600, height: 900 },
+    { src: "/work/horrorisme/closeup.jpg", alt: "Close-up of the monster holding a player by the jaw", width: 1600, height: 900 },
+  ],
+};
+
 /** Semua proyek, urutan tampil di halaman Work. */
-export const projects = [passinglab, fundchainProject, hakaikol, hakaitask, shiki, pokerizz, hakaimusic, kaicash, collatera, aegisescrow];
+export const projects = [passinglab, fundchainProject, kainime, horrorisme, hakaikol, hakaitask, shiki, pokerizz, hakaimusic, kaicash, collatera, aegisescrow];
+
+/** Kartu "Recent work" di beranda, yang terbaru dulu. */
+export const recentWork = [kainime, horrorisme, shiki, pokerizz, passinglab, hakaimusic];
 
 /** Riwayat kerja dan pendidikan, dari CV. */
 export const experience = [
@@ -443,4 +506,4 @@ export const fundchainFeaturedStats = [
   { value: "2", label: "wallets: cold admin, hot relayer" },
 ];
 
-export const credits = "Product screenshots are from my own work. The 3D scene is drawn live with Three.js.";
+export const credits = "Product screenshots are from my own work. Anime artwork in the Kainime screenshots belongs to its studios.";

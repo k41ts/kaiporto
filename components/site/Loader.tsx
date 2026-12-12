@@ -9,7 +9,7 @@ import { INTRO_KEY, profile } from "@/content/site";
 const LINES: [number, string][] = [
   [0, "Booting profile"],
   [22, "Loading capabilities"],
-  [48, "Compiling the FundChain scene"],
+  [48, "Loading recent work"],
   [74, "Fetching products"],
   [100, "Ready"],
 ];

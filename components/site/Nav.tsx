@@ -13,7 +13,7 @@ export function Nav({ page = "home" }: { page?: "home" | "work" | "other" }) {
         </Link>
         <nav className="links" aria-label="Sections">
           <a href={`${home}#capabilities`}>Capabilities</a>
-          <a href={`${home}#lead`}>Leadership</a>
+          <a href={`${home}#recent`}>Recent</a>
           <Link href="/work" aria-current={page === "work" ? "page" : undefined}>Work</Link>
           <a href={`${home}#experience`}>Experience</a>
           <a href="#contact">Contact</a>

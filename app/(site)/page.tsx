@@ -2,10 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { Clock } from "@/components/site/Clock";
 import { Contact } from "@/components/site/Contact";
-import { LeadSim } from "@/components/site/LeadSim";
 import { Nav } from "@/components/site/Nav";
-import { ArrowRight, Download } from "@/components/site/icons";
-import { education, experience, fundchain, fundchainCase, fundchainFeaturedStats, fundchainProject, heroStats, loadout, profile, projects } from "@/content/site";
+import { ArrowRight, ArrowUpRight, Download } from "@/components/site/icons";
+import { education, experience, fundchainCase, fundchainFeaturedStats, fundchainProject, heroStats, loadout, profile, projects, recentWork } from "@/content/site";
 
 const Check = () => (
   <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="m3 8 3.5 3.5L13 5" /></svg>
@@ -38,7 +37,7 @@ export default function HomePage() {
                 <b>{profile.name}, Computer Science student at {education[0].school}.</b> Architecture, data model, backend, web and Android: I own a feature from the schema to the screen.
               </p>
               <div className="acts">
-                <a className="btn primary" href="#work">See the work <ArrowRight size={14} /></a>
+                <a className="btn primary" href="#recent">See the work <ArrowRight size={14} /></a>
                 <a className="btn" href={profile.cv} download>Download CV <Download size={14} /></a>
               </div>
               <dl className="kpis">
@@ -122,17 +121,33 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* ---------- leadership: FundChain ---------- */}
-        <section className="sec tight" id="lead" aria-labelledby="lead-title">
+        {/* ---------- recent work ---------- */}
+        <section className="sec tight" id="recent" aria-labelledby="recent-title">
           <div className="wrap">
             <div className="head">
-              <div><h2 id="lead-title" data-rv>How I lead a product team, from spec to production</h2></div>
-              <p data-rv><b>Product &amp; Tech Lead on {fundchain.name}.</b> {fundchain.summary}</p>
+              <div><h2 id="recent-title" data-rv>Recent work</h2></div>
+              <p data-rv>Each card opens the full write-up, with screenshots, my part, and the stack.</p>
             </div>
-            <LeadSim />
-            <dl className="lead-stats">
-              {fundchain.stats.map((s) => <div key={s.label}><dd>{s.value}</dd><dt>{s.label}</dt></div>)}
-            </dl>
+            <ul className="recent">
+              {recentWork.map((p) => {
+                const shot = p.shots[0];
+                const tall = shot.height > shot.width;
+                return (
+                  <li key={p.slug} data-rv>
+                    <Link href={`/work#${p.slug}`}>
+                      <figure className={tall ? "tall" : undefined}>
+                        <Image src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} sizes={tall ? "200px" : "(max-width: 760px) 100vw, (max-width: 980px) 50vw, 400px"} />
+                      </figure>
+                      <div className="rbody">
+                        <span className="mono">{p.kind} · {p.when}</span>
+                        <h3>{p.name} <ArrowUpRight size={14} /></h3>
+                        <p>{p.summary}</p>
+                      </div>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
         </section>
 

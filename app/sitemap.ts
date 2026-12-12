@@ -8,7 +8,8 @@ const abs = (path: string) => `${SITE_URL}${path}`;
  * dan screenshot langsung dari URL aslinya (bukan cuma lewat /_next/image).
  */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const allShots = projects.flatMap((p) => p.shots.map((s) => abs(s.src)));
+  // Screenshot berisi artwork pihak lain nggak didaftarkan: lisensinya bukan punya gw.
+  const allShots = projects.filter((p) => !p.thirdPartyArt).flatMap((p) => p.shots.map((s) => abs(s.src)));
   return [
     {
       url: SITE_URL,

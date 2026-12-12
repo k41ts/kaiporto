@@ -24,7 +24,7 @@ export default function WorkPage() {
           <div className="wrap">
             <span className="eyebrow">All work · {projects.length} products</span>
             <h1>Every product I have built</h1>
-            <p>Web platforms, Android apps and on-chain prototypes, with what I did on each. Click any screenshot to see it full size.</p>
+            <p>Web platforms, Android and Windows apps, a co-op game, and on-chain prototypes, with what I did on each. Click any screenshot to see it full size.</p>
           </div>
         </header>
 
