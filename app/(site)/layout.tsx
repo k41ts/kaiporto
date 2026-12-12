@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   applicationName: `${profile.name} — Portfolio`,
   authors: [{ name: profile.name, url: SITE_URL }],
   creator: profile.name,
-  keywords: ["full-stack engineer", "freelance developer", "technical partner", "tech lead", "Next.js", "TypeScript", "Jakarta", profile.name, hakaikol.name, kaicash.name],
+  keywords: ["full-stack engineer", "blockchain engineer", "Web3", "Solidity", "freelance developer", "technical partner", "tech lead", "Next.js", "TypeScript", "Jakarta", profile.name, hakaikol.name, kaicash.name],
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",

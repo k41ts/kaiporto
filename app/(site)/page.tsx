@@ -13,6 +13,7 @@ const capIcons = [
   <svg key="b" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M5 4 1.5 8 5 12M11 4l3.5 4-3.5 4" /></svg>,
   <svg key="i" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5"><rect x="2" y="3" width="12" height="10" rx="1.5" /><path d="M2 6h12" /></svg>,
   <svg key="m" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5"><rect x="4.5" y="1.5" width="7" height="13" rx="1.5" /><path d="M7 12.5h2" /></svg>,
+  <svg key="c" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M8 1.5 13.5 4.5v7L8 14.5 2.5 11.5v-7z" /><path d="M2.5 4.5 8 7.5l5.5-3M8 7.5v7" /></svg>,
 ];
 
 export default function HomePage() {
@@ -30,7 +31,7 @@ export default function HomePage() {
               <span className="pill"><span className="dot" /><b>Available</b> {profile.openTo}</span>
               <h1 id="hero-title">Full-stack engineer who ships <span className="soft">to production.</span></h1>
               <p className="lede">
-                <b>{profile.name}, Computer Science student at {education[0].school}.</b> Architecture, data model, backend, web, Android and Windows: I own a feature from the schema to the screen.
+                <b>{profile.name}, Computer Science student at {education[0].school}.</b> Architecture, data model, backend, web, Android, Windows and Solidity smart contracts: I own a feature from the schema to the screen.
               </p>
               <div className="acts">
                 <a className="btn primary" href="#recent">See the work <ArrowRight size={14} /></a>
@@ -54,7 +55,7 @@ export default function HomePage() {
               <div className="chip c2"><span className="mono">Open to</span><b>{profile.openToShort}</b></div>
               <div className="chip c3">
                 <span className="mono">Stack</span>
-                <span className="stack">{["Next.js", "NestJS", "Postgres", "Supabase", "Kotlin"].map((t) => <span key={t}>{t}</span>)}</span>
+                <span className="stack">{["Next.js", "NestJS", "Postgres", "Solidity", "Kotlin"].map((t) => <span key={t}>{t}</span>)}</span>
               </div>
             </div>
           </div>
@@ -106,7 +107,7 @@ export default function HomePage() {
                 </div>
               </article>
               {caps.map((c, i) => (
-                <article className="card span-2" key={c.title} data-rv>
+                <article className={i === 0 ? "card span-2" : "card span-3"} key={c.title} data-rv>
                   <div className="ic">{capIcons[i + 1]}</div>
                   <h3>{c.title}</h3>
                   <p>{c.text}</p>

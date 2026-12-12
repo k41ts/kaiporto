@@ -12,7 +12,7 @@ export const profile = {
   name: "Zaidan Ikram",
   nickname: "Kai",
   role: "Full-stack engineer",
-  headline: "Full-stack engineer and CS student at BINUS University, open to freelance projects and technical partnerships.",
+  headline: "Full-stack and blockchain engineer, CS student at BINUS University, open to freelance projects and technical partnerships.",
   intro: "Computer Science student at BINUS University, with paid client and contract work since 2022.",
   location: "Jakarta, Indonesia",
   timezone: "Asia/Jakarta",
@@ -20,8 +20,8 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/zaidanikram/",
   github: "https://github.com/k41ts",
   instagram: "https://www.instagram.com/kai6v/",
-  /** CV yang bisa diunduh: versi part-time/kontrak, cocok dengan status freelance. */
-  cv: "/cv/ZaidanIkram_CV_parttime.pdf",
+  /** CV yang bisa diunduh. File _parttime ikut diisi CV yang sama supaya link lama di lamaran tetap terbaru. */
+  cv: "/cv/ZaidanIkram_CV.pdf",
   /** Jenis kerja yang dicari: proyek freelance dan partnership, bukan lowongan full-time. */
   openTo: "for freelance projects & technical partnerships",
   /** Versi pendek untuk chip di foto hero. */
@@ -365,10 +365,12 @@ export const horrorisme: Project = {
 export const projects = [passinglab, fundchainProject, kainime, horrorisme, hakaikol, hakaitask, shiki, pokerizz, hakaimusic, kaicash, collatera, aegisescrow];
 
 /** Kartu "Recent work" di beranda, yang terbaru dulu. */
-export const recentWork = [kainime, horrorisme, shiki, pokerizz, passinglab, hakaimusic];
+export const recentWork = [kainime, horrorisme, shiki, fundchainProject, passinglab, hakaimusic];
 
 /** Riwayat kerja dan pendidikan, dari CV. */
 export const experience = [
+  { role: "Odoo Developer (Software Engineer)", org: "PT Japfa Comfeed Indonesia Tbk", type: "Contract", when: "From Feb 2027", where: "Indonesia",
+    text: "Full-time, 12-month contract as an Odoo developer, starting February 2027." },
   { role: "Full Stack Engineer", org: "Creativin", type: "Contract", when: "Jul to Sep 2026", where: "Hybrid, Indonesia",
     text: "Features for creativin.id, a KOL marketplace: creator search, the campaign flow from invite to invoice, and creator stats." },
   { role: "Full Stack Software Engineer", org: "Self-employed", type: "Freelance", when: "Dec 2022 to now", where: "Remote, Jakarta",
@@ -396,6 +398,8 @@ export const loadout = [
     tools: [["React", "HakaiKOL, PassingLab"], ["Next.js", "PassingLab, Kainime, this site"], ["Vite", "HakaiKOL"], ["Tailwind", "HakaiKOL, PassingLab"]] },
   { title: "Mobile, desktop, games", text: "Android apps that work offline, a Windows app that lives in the tray, and a co-op Unity game for Windows PC.",
     tools: [["Kotlin, Jetpack Compose", "HakaiMusic"], ["React Native, Expo", "KaiCash"], ["Rust, Tauri", "Shiki"], ["Unity, C#", "Horrorisme"]] },
+  { title: "Blockchain and Web3", text: "Smart contracts that prove a record was not changed, hold a payment until work is done, or let people sign without paying gas.",
+    tools: [["Solidity", "FundChain, Freelance Escrow, Collatera"], ["Hardhat, OpenZeppelin", "FundChain, Freelance Escrow"], ["ethers v6, EIP-712", "Collatera"], ["IPFS", "Freelance Escrow"]] },
 ] as const;
 
 /**
