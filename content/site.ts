@@ -38,12 +38,15 @@ export const profile = {
 /** Angka singkat di hero. Semuanya bisa dicek dari proyek di bawah. */
 export const heroStats = [
   { value: "12", label: "Products built" },
-  { value: "15", label: "People led as Product & Tech Lead" },
+  { value: "15", label: "People led on FundChain" },
   { value: "4", label: "Paid roles since 2022" },
   { value: "3", label: "Platforms: web, Android, Windows" },
 ];
 
 export type Shot = { src: string; alt: string; width: number; height: number };
+
+/** Layar HP: jelas lebih tinggi dari lebarnya. */
+export const isPhoneShot = (s: Shot) => s.height > s.width * 1.3;
 
 export type Project = {
   slug: string;
@@ -226,6 +229,7 @@ export const hakaitask: Project = {
     { src: "/work/hakaitask/chat.png", alt: "Chat view: asking for this week's agenda, checking a free slot and finishing a task", width: 820, height: 860 },
     { src: "/work/hakaitask/calendar.png", alt: "Month calendar with dots on days that have tasks", width: 820, height: 620 },
     { src: "/work/hakaitask/dashboard.png", alt: "Dashboard with the next task and what comes after it", width: 820, height: 520 },
+    { src: "/work/hakaitask/mobile.png", alt: "The dashboard on a phone", width: 780, height: 1688 },
   ],
 };
 
@@ -292,10 +296,10 @@ export const fundchainProject: Project = {
   stack: ["NestJS", "React", "Vite", "Supabase", "Prisma", "Solidity", "Hardhat", "Ethereum Sepolia", "Vercel"],
   url: "https://fundchain-web.vercel.app",
   shots: [
-    { src: "/work/fundchain/proof.jpg", alt: "Donation proof page: canonical payload, stored hash, transaction hash, and the on-chain hash on Sepolia", width: 1440, height: 900 },
-    { src: "/work/fundchain/donations.jpg", alt: "Campaign donations, each confirmed on-chain and verified against its hash", width: 1440, height: 900 },
-    { src: "/work/fundchain/home.jpg", alt: "FundChain home inside BINUSMaya with funds raised, public campaigns, and donation integrity", width: 1440, height: 900 },
-    { src: "/work/fundchain/campaign.jpg", alt: "A campaign page with its proposal, progress toward the target, and verified donations", width: 1440, height: 900 },
+    { src: "/work/fundchain/proof.jpg", alt: "Donation proof page: the stored hash matches the hash read from the DonationRegistry contract, with the payload, transaction, and block", width: 1440, height: 900 },
+    { src: "/work/fundchain/home.jpg", alt: "FundChain home inside BINUSMaya: funds raised, public campaigns, 23 of 23 donations verified, and a frozen campaign", width: 1440, height: 900 },
+    { src: "/work/fundchain/campaign.jpg", alt: "A campaign page with its proposal, document, approval history, and progress toward the target", width: 1440, height: 900 },
+    { src: "/work/fundchain/donations.jpg", alt: "A campaign's paid donations, each confirmed on Sepolia and verified against its hash", width: 1440, height: 900 },
   ],
 };
 
@@ -389,9 +393,9 @@ export const loadout = [
   { title: "Backend", text: "Business rules written so they can change.",
     tools: [["NestJS", "HakaiKOL"], ["Server Actions", "PassingLab"], ["Prisma, Drizzle", "HakaiKOL, PassingLab"], ["Laravel", "Freelance: inventory system"]] },
   { title: "Interface", text: "Screens people understand on first use.",
-    tools: [["React", "HakaiKOL, PassingLab"], ["Next.js", "PassingLab, this site"], ["Vite", "HakaiKOL"], ["Tailwind", "HakaiKOL, PassingLab"]] },
-  { title: "Mobile and desktop", text: "Android apps that work offline, and a Windows app that lives in the tray.",
-    tools: [["Kotlin, Jetpack Compose", "HakaiMusic"], ["Media3, ExoPlayer", "HakaiMusic"], ["React Native, Expo", "KaiCash"], ["Rust, Tauri", "Shiki"]] },
+    tools: [["React", "HakaiKOL, PassingLab"], ["Next.js", "PassingLab, Kainime, this site"], ["Vite", "HakaiKOL"], ["Tailwind", "HakaiKOL, PassingLab"]] },
+  { title: "Mobile, desktop, games", text: "Android apps that work offline, a Windows app that lives in the tray, and a co-op game in Unity.",
+    tools: [["Kotlin, Jetpack Compose", "HakaiMusic"], ["React Native, Expo", "KaiCash"], ["Rust, Tauri", "Shiki"], ["Unity, C#", "Horrorisme"]] },
 ] as const;
 
 /**
@@ -495,15 +499,8 @@ export const fundchainCase = {
   ],
 };
 
-/** Angka di kartu Featured case beranda. Dari repo FundChain (test kontrak, keputusan di studi kasus). */
 /** Epic kelima di Jira BFD: kerjaan integrasi yang dipegang Product & Tech Lead. */
 export const fundchainLeadStream = { name: "Tech Lead & integration", issues: 8 };
 
-export const fundchainFeaturedStats = [
-  { value: "9", label: "contract tests" },
-  { value: "5", label: "areas under test" },
-  { value: "4", label: "decisions with trade-offs" },
-  { value: "2", label: "wallets: cold admin, hot relayer" },
-];
 
 export const credits = "Product screenshots are from my own work. Anime artwork in the Kainime screenshots belongs to its studios.";

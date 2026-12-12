@@ -1,4 +1,4 @@
-import type { Project } from "@/content/site";
+import { isPhoneShot, type Project } from "@/content/site";
 import { Gallery } from "@/components/site/Gallery";
 import { ArrowUpRight } from "@/components/site/icons";
 
@@ -23,7 +23,7 @@ export function ProjectDetail({ project: p, label, stats }: { project: Project; 
             </a>
           )}
         </div>
-        <div className="proj-body">
+        <div className={p.shots.length > 0 && p.shots.every(isPhoneShot) ? "proj-body phone" : "proj-body"}>
           <Gallery shots={p.shots} name={p.name} />
           <div className="panel" data-rv>
             <ul className="checks">{p.points.map((pt) => <li key={pt}><Check />{pt}</li>)}</ul>

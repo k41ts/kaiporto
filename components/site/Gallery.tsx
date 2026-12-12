@@ -1,29 +1,34 @@
 "use client";
 
 import Image from "next/image";
+import type React from "react";
 import { useRef, useState } from "react";
-import type { Shot } from "@/content/site";
+import { isPhoneShot, type Shot } from "@/content/site";
 import { ChevronLeft, ChevronRight, Close } from "@/components/site/icons";
 
 /**
- * Screenshot satu proyek. Layar HP (lebih tinggi dari lebar) dijajarkan, layar
- * desktop jadi grid dengan yang pertama paling besar. Klik buka lightbox.
+ * Screenshot satu proyek. Kalau semuanya layar HP, dijajarkan sebaris. Kalau
+ * bukan, yang pertama besar dan sisanya satu baris di bawahnya. Semua bingkai
+ * 16:10; gambar yang rasionya jauh beda (persegi, HP) ditaruh utuh di tengah
+ * bingkai, bukan dipotong. Klik buka lightbox.
  */
 export function Gallery({ shots, name }: { shots: Shot[]; name: string }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const opener = useRef<HTMLButtonElement | null>(null);
   const [idx, setIdx] = useState(0);
   const go = (i: number) => setIdx((i + shots.length) % shots.length);
-  const phone = shots[0] && shots[0].height > shots[0].width;
+  const phone = shots.length > 0 && shots.every(isPhoneShot);
+  const cols = phone ? shots.length : Math.max(1, shots.length - 1);
   const shot = shots[idx];
 
   return (
     <>
-      <div className={phone ? "gallery phone" : "gallery desk"} data-rv>
+      <div className={phone ? "gallery phone" : "gallery desk"} style={{ "--n": cols } as React.CSSProperties} data-rv>
         {shots.map((s, i) => (
           <button
             key={s.src}
             type="button"
+            className={!phone && s.width / s.height < 1.45 ? "fit" : undefined}
             aria-label={`Open screenshot ${i + 1} of ${shots.length}: ${s.alt}`}
             onClick={(e) => {
               opener.current = e.currentTarget;
@@ -31,7 +36,7 @@ export function Gallery({ shots, name }: { shots: Shot[]; name: string }) {
               dialog.current?.showModal();
             }}
           >
-            <Image src={s.src} alt={`${name}: ${s.alt}`} width={s.width} height={s.height} sizes={phone ? "(max-width: 560px) 45vw, 180px" : i === 0 ? "(max-width: 980px) 100vw, 720px" : "(max-width: 980px) 50vw, 360px"} />
+            <Image src={s.src} alt={`${name}: ${s.alt}`} width={s.width} height={s.height} sizes={phone ? "(max-width: 560px) 46vw, 240px" : i === 0 ? "(max-width: 980px) 100vw, 720px" : "(max-width: 980px) 34vw, 260px"} />
           </button>
         ))}
       </div>

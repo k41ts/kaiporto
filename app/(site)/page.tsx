@@ -4,11 +4,7 @@ import { Clock } from "@/components/site/Clock";
 import { Contact } from "@/components/site/Contact";
 import { Nav } from "@/components/site/Nav";
 import { ArrowRight, ArrowUpRight, Download } from "@/components/site/icons";
-import { education, experience, fundchainCase, fundchainFeaturedStats, fundchainProject, heroStats, loadout, profile, projects, recentWork } from "@/content/site";
-
-const Check = () => (
-  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="m3 8 3.5 3.5L13 5" /></svg>
-);
+import { education, experience, heroStats, loadout, profile, projects, recentWork } from "@/content/site";
 
 /** Ikon kecil per kartu capability, urutannya sama dengan `loadout`. */
 const capIcons = [
@@ -34,7 +30,7 @@ export default function HomePage() {
               <span className="pill"><span className="dot" /><b>Available</b> {profile.openTo}</span>
               <h1 id="hero-title">Full-stack engineer who ships <span className="soft">to production.</span></h1>
               <p className="lede">
-                <b>{profile.name}, Computer Science student at {education[0].school}.</b> Architecture, data model, backend, web and Android: I own a feature from the schema to the screen.
+                <b>{profile.name}, Computer Science student at {education[0].school}.</b> Architecture, data model, backend, web, Android and Windows: I own a feature from the schema to the screen.
               </p>
               <div className="acts">
                 <a className="btn primary" href="#recent">See the work <ArrowRight size={14} /></a>
@@ -126,7 +122,7 @@ export default function HomePage() {
           <div className="wrap">
             <div className="head">
               <div><h2 id="recent-title" data-rv>Recent work</h2></div>
-              <p data-rv>Each card opens the full write-up, with screenshots, my part, and the stack.</p>
+              <Link className="btn" href="/work">All {projects.length} products <ArrowRight size={14} /></Link>
             </div>
             <ul className="recent">
               {recentWork.map((p) => {
@@ -142,37 +138,13 @@ export default function HomePage() {
                         <span className="mono">{p.kind} · {p.when}</span>
                         <h3>{p.name} <ArrowUpRight size={14} /></h3>
                         <p>{p.summary}</p>
+                        <div className="tags">{p.stack.slice(0, 3).map((t) => <span key={t}>{t}</span>)}</div>
                       </div>
                     </Link>
                   </li>
                 );
               })}
             </ul>
-          </div>
-        </section>
-
-        {/* ---------- featured work ---------- */}
-        <section className="sec tight" id="work" aria-labelledby="work-title">
-          <div className="wrap">
-            <div className="head">
-              <div><h2 id="work-title" data-rv>{fundchainCase.title}</h2></div>
-              <Link className="btn" href="/work">All {projects.length} products <ArrowRight size={14} /></Link>
-            </div>
-            <article className="case" data-rv>
-              <figure>
-                <Image src={fundchainProject.shots[0].src} alt={fundchainProject.shots[0].alt} width={fundchainProject.shots[0].width} height={fundchainProject.shots[0].height} sizes="(max-width: 980px) 100vw, 700px" />
-              </figure>
-              <div className="body">
-                <span className="mono">University project · {fundchainProject.when} · {fundchainProject.role}</span>
-                <h3>{fundchainProject.name}</h3>
-                <p>{fundchainProject.summary}</p>
-                <ul className="checks">{fundchainProject.points.slice(0, 3).map((pt) => <li key={pt}><Check />{pt}</li>)}</ul>
-                <dl className="grid-stats">
-                  {fundchainFeaturedStats.map((s) => <div key={s.label}><dd>{s.value}</dd><dt>{s.label}</dt></div>)}
-                </dl>
-                <Link className="btn primary" href="/work/fundchain">Read the case study <ArrowRight size={14} /></Link>
-              </div>
-            </article>
           </div>
         </section>
 
