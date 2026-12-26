@@ -8,7 +8,8 @@ import { ChevronLeft, ChevronRight, Close } from "@/components/site/icons";
 
 /**
  * Screenshot satu proyek. Kalau semuanya layar HP, dijajarkan sebaris. Kalau
- * bukan, yang pertama besar dan sisanya satu baris di bawahnya. Semua bingkai
+ * yang pertama web dan sisanya HP (`duo`), HP-nya tampil utuh sebaris di bawah
+ * web. Selain itu, yang pertama besar dan sisanya satu baris di bawahnya. Semua bingkai
  * 16:10; gambar yang rasionya jauh beda (persegi, HP) ditaruh utuh di tengah
  * bingkai, bukan dipotong. Klik buka lightbox.
  */
@@ -18,17 +19,18 @@ export function Gallery({ shots, name }: { shots: Shot[]; name: string }) {
   const [idx, setIdx] = useState(0);
   const go = (i: number) => setIdx((i + shots.length) % shots.length);
   const phone = shots.length > 0 && shots.every(isPhoneShot);
+  const duo = !phone && shots.length > 2 && shots.slice(1).every(isPhoneShot);
   const cols = phone ? shots.length : Math.max(1, shots.length - 1);
   const shot = shots[idx];
 
   return (
     <>
-      <div className={phone ? "gallery phone" : "gallery desk"} style={{ "--n": cols } as React.CSSProperties} data-rv>
+      <div className={phone ? "gallery phone" : duo ? "gallery desk duo" : "gallery desk"} style={{ "--n": cols } as React.CSSProperties} data-rv>
         {shots.map((s, i) => (
           <button
             key={s.src}
             type="button"
-            className={!phone && s.width / s.height < 1.45 ? "fit" : undefined}
+            className={!phone && !duo && s.width / s.height < 1.45 ? "fit" : undefined}
             aria-label={`Open screenshot ${i + 1} of ${shots.length}: ${s.alt}`}
             onClick={(e) => {
               opener.current = e.currentTarget;

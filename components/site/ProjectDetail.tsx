@@ -18,9 +18,16 @@ export function ProjectDetail({ project: p, label, stats }: { project: Project; 
             <p data-rv>{p.summary}</p>
           </div>
           {p.url && (
-            <a className="btn" href={p.url} target="_blank" rel="noopener">
-              {p.urlLabel ?? `Visit ${p.name}`} <ArrowUpRight size={14} />
-            </a>
+            <div className="proj-links">
+              <a className="btn" href={p.url} target="_blank" rel="noopener">
+                {p.urlLabel ?? `Visit ${p.name}`} <ArrowUpRight size={14} />
+              </a>
+              {p.source && (
+                <a className="btn" href={p.source} target="_blank" rel="noopener">
+                  View source <ArrowUpRight size={14} />
+                </a>
+              )}
+            </div>
           )}
         </div>
         <div className={p.shots.length > 0 && p.shots.every(isPhoneShot) ? "proj-body phone" : "proj-body"}>

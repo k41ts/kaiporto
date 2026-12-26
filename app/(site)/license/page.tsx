@@ -23,7 +23,7 @@ export default function LicensePage() {
             <span className="eyebrow">Image license</span>
             <h1>Using photos from this site</h1>
             <p>
-              All photos of {profile.name} and all product screenshots on this site are © {profile.name}. All rights reserved. The one exception is the anime artwork visible in the Kainime screenshots, which belongs to its studios and is not covered here.
+              All photos of {profile.name} and all product screenshots on this site are © {profile.name}. All rights reserved. The exceptions are the anime artwork in the Kainime screenshots and the album covers and artist photos in the HakaiMusic screenshots, which belong to their owners and are not covered here.
             </p>
             <p>
               You may share a link to any page here, and journalists, event organisers and clients may use the profile photo

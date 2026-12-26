@@ -60,6 +60,8 @@ export type Project = {
   url?: string;
   /** Label tombol tautan, kalau bukan situs (mis. kode sumber). */
   urlLabel?: string;
+  /** Kode sumber, kalau `url` sudah dipakai untuk situsnya. */
+  source?: string;
   /** Diisi kalau dikerjakan bareng orang lain: siapa timnya. */
   team?: string;
   /** Screenshot memuat artwork milik pihak lain, jadi nggak masuk lisensi gambar situs ini. */
@@ -142,23 +144,27 @@ export const passinglabStats = [
 export const hakaimusic: Project = {
   slug: "hakaimusic",
   name: "HakaiMusic",
-  kind: "Native Android app",
+  kind: "Android and web app",
   when: "2026 to now",
-  summary: "A native Android music client that plays offline first and keeps lock screen controls through every engine swap.",
+  summary: "A music player for Android and the browser. The phone app is native and plays downloads offline; sign in and playlists, history, and recommendations follow you to the web.",
   points: [
-    "Two playback engines behind one media session: ExoPlayer first, a headless WebView when no stream resolves",
-    "Library, queue, history, and downloads live on the device; sign-in only adds sync",
-    "Sync that assumes the connection will drop, with no duplicates on a retry",
+    "Two playback engines behind one media session on Android, so lock screen controls survive a swap",
+    "The web player shares one Firestore library with the phone, so a song played in one shows in the other",
+    "Artist pages, synced lyrics, an endless Up next, and a Wrapped by day, week, month, and year on both",
+    "Works signed out: the library lives on the phone, and signing in only adds sync",
   ],
   role: "Sole designer and developer",
-  stack: ["Kotlin", "Jetpack Compose", "Media3", "ExoPlayer", "Room", "WorkManager", "Firestore"],
-  url: "https://github.com/k41ts/hakaimusic",
+  stack: ["Kotlin", "Jetpack Compose", "React", "TypeScript", "Vite", "Media3", "Room", "Firebase"],
+  url: "https://music.hakai.my.id",
+  urlLabel: "Open the web app",
+  source: "https://github.com/k41ts/hakaimusic",
+  thirdPartyArt: true,
   shots: [
-    { src: "/work/hakaimusic/playing.jpg", alt: "Now playing screen with cover art, waveform, and playback controls", width: 709, height: 1600 },
-    { src: "/work/hakaimusic/home.jpg", alt: "Home screen with recommendations and a top daily list", width: 709, height: 1600 },
-    { src: "/work/hakaimusic/lockscreen.jpg", alt: "Lock screen media controls for the playing track", width: 709, height: 1600 },
-    { src: "/work/hakaimusic/queue.jpg", alt: "Play queue with reorder and remove controls", width: 709, height: 1600 },
-    { src: "/work/hakaimusic/downloads.jpg", alt: "Downloads saved on the device for offline playback", width: 709, height: 1600 },
+    { src: "/work/hakaimusic/web-home.jpg", alt: "The web app playing a song, with the player bar under a shelf of new releases", width: 1440, height: 900 },
+    { src: "/work/hakaimusic/android-playing.jpg", alt: "Now playing on Android, tinted by the album cover", width: 720, height: 1600 },
+    { src: "/work/hakaimusic/android-home.jpg", alt: "Android home screen, picking up from the last song played", width: 720, height: 1600 },
+    { src: "/work/hakaimusic/android-artist.jpg", alt: "Artist page on Android with the most played songs", width: 720, height: 1600 },
+    { src: "/work/hakaimusic/android-queue.jpg", alt: "Up next on Android, filled with similar songs", width: 720, height: 1600 },
   ],
 };
 
